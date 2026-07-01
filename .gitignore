@@ -1,0 +1,24 @@
+.claude
+.env
+svg-map-Russia-master
+.github
+presentation
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+test-results/
+playwright-report/
+
+# OS
+.DS_Store
+Thumbs.db

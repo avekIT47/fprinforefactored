@@ -1,0 +1,22 @@
+# Caddy: TLS-терминация + reverse proxy на frontend (nginx).
+# Сертификат Let's Encrypt выпускается и продлевается автоматически по DOMAIN.
+# HTTP автоматически редиректится на HTTPS, добавляется HSTS.
+
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# HSTS: год, поддомены, готовность к preload-списку
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+	# Весь трафик (SPA, /api, /storage, SEO) обслуживает frontend-контейнер,
+	# который уже проксирует на backend и MinIO. Caddy лишь снимает TLS.
+	reverse_proxy frontend:80 {
+		header_up X-Forwarded-Proto {scheme}
+		header_up X-Forwarded-For {remote_host}
+		header_up Host {host}
+	}
+}

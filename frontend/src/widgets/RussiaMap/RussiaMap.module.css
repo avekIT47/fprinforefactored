@@ -1,0 +1,197 @@
+.wrap {
+  position: relative;
+  width: 100%;
+}
+
+.zoom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.zoomBtn {
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 5px 13px;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast);
+}
+
+.zoomBtn:not(.zoomActive):hover {
+  color: var(--color-iron);
+  border-color: var(--color-iron);
+}
+
+.zoomActive {
+  background: var(--color-iron);
+  border-color: var(--color-iron);
+  color: #fff;
+}
+
+/* У активной кнопки фон тёмный — при наведении текст оставляем белым */
+.zoomActive:hover {
+  background: var(--color-navy-700);
+  border-color: var(--color-navy-700);
+  color: #fff;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: filter var(--transition-medium), opacity var(--transition-medium);
+}
+
+/* Базовая карта уходит на фон: размытие + приглушение */
+.dimmed {
+  filter: blur(3px) saturate(0.55) brightness(1.04);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Слой выбранного округа — поверх, по центру, резкий */
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.focusGroup {
+  pointer-events: auto;
+  filter: drop-shadow(0 8px 24px rgba(14, 17, 22, 0.35));
+}
+
+/* На фоне прячем оригинальную копию выбранного округа — фокус остаётся один */
+.hiddenRegion {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.labels text {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  fill: #fff;
+  stroke: var(--color-iron);
+  stroke-width: 2px;
+  paint-order: stroke;
+  stroke-linejoin: round;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg,
+  .focusGroup {
+    transition: none;
+  }
+}
+
+.region {
+  stroke: var(--map-stroke);
+  stroke-width: 0.6;
+  cursor: pointer;
+  transition: fill var(--transition-fast);
+  outline: none;
+}
+
+.region:hover {
+  fill: var(--map-region-hover);
+}
+
+/* Фокус с клавиатуры — обводка по форме региона, без прямоугольной рамки */
+.region:focus-visible {
+  outline: none;
+  stroke: var(--color-iron);
+  stroke-width: 1.6;
+}
+
+.hasData {
+  fill: var(--map-region-data);
+}
+
+.noData {
+  fill: var(--map-region-empty);
+}
+
+/* Выбранный регион всегда красный — даже при наведении/фокусе */
+.active,
+.region.active:hover {
+  fill: var(--map-region-active);
+}
+
+.unknown {
+  fill: var(--map-region-empty);
+  stroke: var(--map-stroke);
+  stroke-width: 0.6;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--color-navy);
+  color: #fff;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  z-index: 5;
+  box-shadow: var(--shadow-card);
+}
+
+.legend {
+  display: flex;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.dotData {
+  background: var(--map-region-data);
+}
+
+.dotEmpty {
+  background: var(--map-region-empty);
+}
+
+.dotActive {
+  background: var(--map-region-active);
+}
+
+@media (max-width: 640px) {
+  .legend {
+    gap: var(--space-3);
+  }
+}

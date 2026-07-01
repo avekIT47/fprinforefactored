@@ -1,0 +1,15 @@
+.wrap {
+  text-align: center;
+  padding: var(--space-7) var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.title {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+  margin-bottom: var(--space-2);
+}
+
+.hint {
+  margin-bottom: var(--space-4);
+}

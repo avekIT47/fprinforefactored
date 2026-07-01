@@ -1,0 +1,80 @@
+/* Дизайн-токены ФПР — направление «Помост».
+   Графит-чугун + мел + сигнальный красный + синий диск. Индустриальная
+   типографика (Oswald). Единственный источник цвета и шкал. */
+
+:root {
+  /* Палитра: чугун / мел / диски */
+  --color-iron: #16191f;        /* графит-чугун: шапка, подвал */
+  --color-iron-900: #0e1116;
+  --color-iron-700: #2a313b;    /* приподнятый чугун: панели на тёмном */
+  --color-navy: #16191f;         /* legacy-имя -> чугун (используется в шапке) */
+  --color-navy-900: #0e1116;
+  --color-navy-700: #2a313b;
+
+  --color-red: #d7141a;          /* сигнальный красный ФПР (диск 25 кг) */
+  --color-red-dark: #ae1015;
+  --plate-blue: #1e4fa3;         /* синий диск 20 кг / триколор */
+  --plate-blue-dark: #173d7d;
+
+  --color-bg: #edeff2;           /* мел: фон-бумага */
+  --color-chalk: #f4f2ed;
+  --color-surface: #ffffff;
+  --color-text: #15181d;
+  --color-text-muted: #6a727c;
+  --color-border: #dce0e6;
+  --color-success: #1f8f4e;
+  --color-warning: #e08a00;
+  --color-danger: #d7141a;
+  --color-link: #1e4fa3;
+
+  /* Карта: литая сталь, меловые границы */
+  --map-region-data: #33414f;
+  --map-region-empty: #c9ced6;
+  --map-region-hover: #1e4fa3;
+  --map-region-active: #d7141a;
+  --map-stroke: #edeff2;
+
+  /* Типографика */
+  --font-display: 'Oswald Variable', 'Oswald', 'PT Sans Narrow', 'Arial Narrow', sans-serif;
+  --font-body: 'Inter Variable', system-ui, Arial, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.5rem;
+  --text-4xl: 3.75rem;
+
+  /* Сетка и отступы (8px шкала) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --container-max: 1280px;
+
+  /* Декор */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --shadow-card: 0 1px 2px rgba(21, 24, 29, 0.05), 0 6px 20px rgba(21, 24, 29, 0.07);
+  --shadow-panel: 0 12px 48px rgba(14, 17, 22, 0.22);
+
+  /* Кромка бренда: триколор (белый/синий/красный) — флаг с эмблемы ФПР */
+  --ribbon: linear-gradient(
+    90deg,
+    var(--color-chalk) 0 33.34%,
+    var(--plate-blue) 33.34% 66.67%,
+    var(--color-red) 66.67% 100%
+  );
+  /* Накатка грифа: тонкие штрихи стали */
+  --knurl: repeating-linear-gradient(90deg, #20262e 0 3px, #2f3742 3px 6px);
+
+  --transition-fast: 150ms ease;
+  --transition-medium: 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}

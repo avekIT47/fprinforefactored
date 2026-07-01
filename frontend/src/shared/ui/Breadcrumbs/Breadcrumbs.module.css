@@ -1,0 +1,37 @@
+.nav {
+  margin: var(--space-4) 0;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.item + .item::before {
+  content: '›';
+  color: var(--color-text-muted);
+}
+
+.link {
+  color: var(--color-text-muted);
+}
+
+.link:hover {
+  color: var(--color-navy);
+}
+
+.current {
+  color: var(--color-text);
+  font-weight: 500;
+}

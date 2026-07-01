@@ -1,0 +1,33 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.chip::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.confirmed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.needs_review {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.missing {
+  background: #f3f4f6;
+  color: var(--color-text-muted);
+}

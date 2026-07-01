@@ -1,0 +1,79 @@
+/* Общие стили страниц-списков */
+
+.filters {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.input,
+.select {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-size: var(--text-sm);
+  font-family: inherit;
+  background: var(--color-surface);
+}
+
+.input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--color-navy);
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.metaCell {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.yearTabs {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.yearTab {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.yearTab:hover {
+  border-color: var(--color-navy);
+  text-decoration: none;
+}
+
+.yearTabActive {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: #fff;
+}
+
+.listGap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

@@ -1,0 +1,53 @@
+# Production-оверлей: HTTPS-терминация (Caddy + Let's Encrypt), Redis для
+# rate limit, безопасные куки. Применяется поверх базового compose:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# Требует в .env: DOMAIN, ACME_EMAIL (см. .env.example). Caddy слушает 80/443,
+# поэтому frontend наружу не публикуется — доступ только через прокси.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Задайте DOMAIN в .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Задайте ACME_EMAIL в .env}
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      frontend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  frontend:
+    # За reverse-proxy: убираем публичный порт, наружу смотрит только Caddy.
+    ports: !reset []
+
+  backend:
+    environment:
+      COOKIE_SECURE: "true"
+      REDIS_URL: redis://redis:6379/0
+      SENTRY_DSN: ${SENTRY_DSN:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  caddy_data:
+  caddy_config:

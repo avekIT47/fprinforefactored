@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#0B1F3A"/>
+  <rect x="10" y="28" width="8" height="20" rx="2" fill="#D71920" transform="translate(0 -10)"/>
+  <rect x="46" y="28" width="8" height="20" rx="2" fill="#D71920" transform="translate(0 -10)"/>
+  <rect x="14" y="30" width="36" height="6" rx="3" fill="#FFFFFF" transform="translate(0 -2)"/>
+  <text x="32" y="54" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ФПР</text>
+</svg>
